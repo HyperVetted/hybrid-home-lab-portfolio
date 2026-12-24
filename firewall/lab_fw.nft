@@ -1,0 +1,37 @@
+# lab_fw.nft - nftables policy for the WireGuard hub (Ubuntu VM in Azure).
+# Installed as /etc/lab_fw.nft and included from /etc/nftables.conf.
+#
+# Policy: default drop on both input and forward, then allow only what is listed.
+#   input   - traffic to the hub itself: SSH, WireGuard (UDP 51820), ping, loopback
+#   forward - traffic crossing the hub between peers (MacBook 10.99.0.2 only)
+#
+# Peers: 10.99.0.2 MacBook | 10.99.0.3 RHEL VM | 10.99.0.4 Windows host
+# Only this table is flushed on reload, so Azure's own "ip security" table survives.
+# Check syntax before loading: nft -c -f /etc/lab_fw.nft
+
+table inet lab_fw
+flush table inet lab_fw
+
+table inet lab_fw {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        ct state established,related accept
+        tcp dport 22 accept
+        udp dport 51820 accept
+        icmp type echo-request accept
+        iif lo accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ct state established,related accept
+
+        # MacBook -> Windows host: ping, SSH, SMB
+        iifname "wg0" oifname "wg0" ip saddr 10.99.0.2 ip daddr 10.99.0.4 icmp type echo-request accept
+        iifname "wg0" oifname "wg0" ip saddr 10.99.0.2 ip daddr 10.99.0.4 tcp dport { 22, 445 } ct state new accept
+
+        # MacBook -> RHEL VM: ping, SSH
+        iifname "wg0" oifname "wg0" ip saddr 10.99.0.2 ip daddr 10.99.0.3 icmp type echo-request accept
+        iifname "wg0" oifname "wg0" ip saddr 10.99.0.2 ip daddr 10.99.0.3 tcp dport { 22 } ct state new accept
+    }
+}

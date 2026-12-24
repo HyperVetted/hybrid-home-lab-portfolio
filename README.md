@@ -47,13 +47,14 @@ Split tunnel: only `10.99.0.0/24` is routed through the hub.
 ## Read more
 
 - [Troubleshooting cases](docs/troubleshooting.md): eight real faults and how I solved them
+- [Hub firewall rules](firewall/lab_fw.nft): the nftables policy, default drop with explicit allows
 - [Architecture](docs/architecture.md), [network design](docs/network-design.md), [security](docs/security.md)
 - [Validation results](docs/validation.md), [operations](docs/operations.md)
 - [Decisions](DECISIONS.md), [roadmap](ROADMAP.md)
 
 ## Deploy
 
-Terraform builds the **Azure side only**; WireGuard and nftables are configured by hand and are not yet in this repo.
+Terraform builds the **Azure side only**. WireGuard is configured by hand (keys never enter the repo); the nftables policy is in [`firewall/lab_fw.nft`](firewall/lab_fw.nft).
 
 1. Copy [`terraform/terraform.tfvars.example`](terraform/terraform.tfvars.example) to `terraform.tfvars` and set your values.
 2. `az login`, then set `ARM_SUBSCRIPTION_ID`.
