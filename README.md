@@ -33,7 +33,7 @@ Split tunnel: only `10.99.0.0/24` is routed through the hub.
 
 - **Hub-and-spoke.** Devices connect outbound, so no home router ports are opened.
 - **Two firewall layers.** The Azure NSG filters which public IPs can reach the hub; nftables filters what crosses inside the tunnel.
-- **Known limits.** The hub's SSH rule accepts from any source at the nftables layer, so SSH to the hub relies on the NSG, and any peer can reach it over the VPN. The NSG allow-list holds fixed public IPs, so a roaming device must be added by hand.
+- **Known limits.** Public SSH to the hub remains for now because I administer it from multiple networks; it's key-authenticated and the NSG allow-lists only my known source IPs. Tunnel-only SSH, with on-demand NSG updates as the fallback, is the planned end-state. The NSG allow-list holds fixed public IPs, so a roaming device must be added by hand.
 - **Keys stay on their device.** None are in Git or Terraform state.
 - **Cost over availability.** One small VM, deallocated when idle. The target is about $17/month. Left running 24/7 the VM alone is roughly $44/month at list price (unverified), plus disk and public IP, which are billed even while it is deallocated ([`docs/architecture.md`](docs/architecture.md)).
 
