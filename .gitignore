@@ -1,0 +1,28 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local logs and environment files
+*.log
+.env
+.env.*
+.DS_Store
+
+# Never commit key material
+private-key*
+*.key
+*.pem
+id_*
+!id_*.pub
+# WireGuard configs contain private keys
+wg*.conf
+*wireguard*.conf

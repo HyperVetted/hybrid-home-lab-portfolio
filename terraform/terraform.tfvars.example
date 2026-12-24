@@ -1,0 +1,17 @@
+# Example values. Copy to terraform.tfvars (Git-ignored) and replace with your own.
+# The IP addresses below are reserved documentation addresses and will not work.
+
+# Your public IPv4 address at each place you connect from, as x.x.x.x/32.
+# All three keys are required because main.tf reads them by name.
+bootstrap_ssh_cidr = {
+  home   = "192.0.2.10/32"
+  site_a = "198.51.100.10/32"
+  site_b = "203.0.113.10/32"
+}
+
+resource_location         = "eastus2"
+nsg_name                  = "nva-nsg"
+vm_name                   = "nva-vm"
+vm_size                   = "Standard_F1als_v7"
+admin_user                = "labadmin"
+admin_ssh_public_key_path = "~/.ssh/id_ed25519.pub"
