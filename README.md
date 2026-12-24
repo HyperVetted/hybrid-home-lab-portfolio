@@ -51,7 +51,7 @@ Split tunnel: only `10.99.0.0/24` is routed through the hub.
 - [Hub firewall rules](firewall/lab_fw.nft): the nftables policy, default drop with explicit allows
 - [Architecture](docs/architecture.md), [network design](docs/network-design.md), [security](docs/security.md)
 - [Validation results](docs/validation.md), [operations](docs/operations.md)
-- [Decisions](DECISIONS.md) (ADR numbers are not contiguous; gaps are decisions kept out of this repo), [roadmap](ROADMAP.md)
+- [Decisions](DECISIONS.md) (ADR numbers are not contiguous; gaps are decisions left out of this portfolio copy), [roadmap](ROADMAP.md)
 
 ## Deploy
 
