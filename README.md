@@ -2,6 +2,8 @@
 
 I built this lab to learn cloud networking and Linux by doing: a MacBook, a Windows PC and a RHEL VM connected through a WireGuard hub on an Azure Linux VM. The Azure side is Terraform. Between devices, the hub's forward chain drops everything except the flows listed below. I wrote the Terraform and ran the applies myself, and used AI assistants (Claude) to explain concepts, review my work and help keep the docs tidy.
 
+I chose plain WireGuard over Tailscale or Azure VPN Gateway on purpose. I wanted hands-on, practical experience, and managed services would have hidden the parts I wanted to learn: keys, peer configs, IP forwarding, routing, nftables rules and tunnel troubleshooting.
+
 ```mermaid
 flowchart LR
     Mac["MacBook<br/>10.99.0.2"]
